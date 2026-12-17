@@ -25,7 +25,7 @@ async function request(path, options = {}) {
     // Auto logout on auth failure
     if (res.status === 401 || res.status === 403) {
       localStorage.removeItem("adminToken");
-      window.location.href = "login.html";
+      window.location.href = "index.html";
       return;
     }
 
