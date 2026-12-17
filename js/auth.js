@@ -54,7 +54,7 @@
 
   function adminLogout() {
     removeToken();
-    window.location.href = "login.html";
+    window.location.href = "index.html";
   }
 
   /* ======================================================
@@ -63,7 +63,7 @@
 
   function protectPage() {
     if (!getToken()) {
-      window.location.href = "login.html";
+      window.location.href = "index.html";
     }
   }
 

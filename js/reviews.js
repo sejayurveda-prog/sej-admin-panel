@@ -116,20 +116,28 @@
   /* ======================================================
      ACTIONS (READY FOR BACKEND)
   ====================================================== */
+  /* Approve / reject now call the real backend endpoint
+     PUT /api/reviews/:id/approve { approved: "YES" | "NO" }.
+     Before this fix both buttons only showed an alert and did
+     nothing, so reviews could never be approved from the panel. */
   window.approveReview = async function (id) {
-    alert("Approve review: " + id);
-
-    // Future backend call:
-    // await apiPut(`/admin/reviews/${id}/approve`);
-    // loadReviews();
+    try {
+      const res = await apiPut(`/reviews/${id}/approve`, { approved: "YES" });
+      if (res && res.success) loadReviews();
+      else alert("Failed to approve review");
+    } catch (err) {
+      alert("Failed to approve review");
+    }
   };
 
   window.rejectReview = async function (id) {
-    alert("Reject review: " + id);
-
-    // Future backend call:
-    // await apiPut(`/admin/reviews/${id}/reject`);
-    // loadReviews();
+    try {
+      const res = await apiPut(`/reviews/${id}/approve`, { approved: "NO" });
+      if (res && res.success) loadReviews();
+      else alert("Failed to reject review");
+    } catch (err) {
+      alert("Failed to reject review");
+    }
   };
 
   /* ======================================================
